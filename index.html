@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<base href="/travelto/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#943d65">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Travelto">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="离线旅行清单与手账">
+<link rel="apple-touch-icon" href="icons/travelto-180.png">
+<link rel="icon" href="icons/travelto-192.png">
+<link rel="manifest" href="manifest.json">
+<title>Travelto</title>
+<style>
+body{background:#fff1f6;margin:0;font:16px -apple-system,system-ui,sans-serif;color:#422941}
+#boot{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;background:#fff1f6}
+#boot img{border-radius:24px}#boot b{font:italic bold 32px Georgia}small,p{font-size:14px;line-height:1.65;color:#795e70}
+dialog{border:0;border-radius:24px;padding:22px;color:#422941;width:min(340px,78vw);font:16px -apple-system,system-ui,sans-serif;max-height:80dvh;overflow:auto}
+dialog::backdrop{background:#3a173177}h2{font-size:20px;margin:0 0 10px}button,#download{box-sizing:border-box;display:block;border:0;border-radius:25px;padding:13px;font:inherit;width:100%;background:#943d65;color:white;margin:10px 0;text-align:center;text-decoration:none;cursor:pointer}#download[hidden]{display:none}button.secondary{background:#ffe2ed;color:#74314f}#state{font-weight:600;color:#943d65}#boot span{max-width:80vw;text-align:center}
+</style>
+</head>
+<body>
+<section id="boot" role="status"><img src="icons/travelto-192.png" width="88" height="88" alt=""><b>Travelto</b><span>正在打开旅行手账…</span></section>
+<dialog id="tools" aria-labelledby="toolTitle">
+<h2 id="toolTitle">离线与备份</h2><p id="state" aria-live="polite">正在检查离线文件…</p>
+<p>iPhone 请用 Safari 分享，选择「添加到主屏幕」。从主屏幕第一次打开时保持联网，等离线包就绪后再开始记录。</p>
+<p>行程和照片只保存在当前设备。清理网站数据或卸载可能导致丢失。备份含个人照片和手记，请妥善保管。</p>
+<button id="export">生成备份</button><a id="download" hidden>下载备份</a>
+<button id="import" class="secondary">从文件恢复</button><input type="file" accept=".json,application/json" hidden id="file">
+<p id="notice" aria-live="polite"></p><button class="secondary" id="close">关闭</button>
+</dialog>
+<script src="local.js"></script>
+<script src="flutter_bootstrap.js" async></script>
+</body></html>
