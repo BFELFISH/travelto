@@ -127,6 +127,14 @@
       try {await navigator.share({text});}
       catch(e){if(e.name!=='AbortError')throw e;}
     },
+    download:(bytes,name)=>{
+      const url=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
+      const link=document.createElement('a');
+      link.href=url;link.download=name+'.png';
+      document.body.append(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),4000);
+      return '下载';
+    },
     tools:()=>{tell('');el('tools').showModal();checkCache();}
   };
   const state=s=>{el('state').textContent=s;};
