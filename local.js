@@ -112,6 +112,43 @@
       location.reload();
     }catch{tell('恢复失败，原有记录已保留。请检查备份文件和可用空间。');}
   };
+  // iPhone / iPad 走分享面板；桌面和安卓照旧用 <a download>。
+  const apple=/iP(hone|ad|od)/.test(navigator.userAgent)||
+    (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  let shot;
+  function closeShot(){
+    if(shot)URL.revokeObjectURL(shot.url);
+    shot=null;
+    el('shot').hidden=true;
+    el('shotImg').removeAttribute('src');
+  }
+  function showShot(blob,name){
+    if(shot)URL.revokeObjectURL(shot.url);
+    const file=new File([blob],name+'.png',{type:'image/png'});
+    shot={url:URL.createObjectURL(blob),name,file};
+    el('shotImg').src=shot.url;
+    el('shotImg').alt=name;
+    const can=!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[file]});
+    el('shotSave').hidden=!can;
+    // 少数版本在独立窗口里会禁掉长按菜单，留一条在新页面里打开的退路。
+    el('shotOpen').hidden=can;
+    el('shotOpen').href=shot.url;
+    el('shotHint').textContent=can
+      ? '点「存储到照片」，在系统面板里选「存储图像」；也可以长按图片 →「存储到照片」。'
+      : '长按上面这张图，选择「存储到照片」；不行就「在新页面打开」再长按。';
+    el('shot').hidden=false;
+  }
+  el('shotSave').onclick=async()=>{
+    if(!shot)return;
+    try{
+      await navigator.share({files:[shot.file],title:shot.name});
+      closeShot();
+    }catch(error){
+      if(error.name==='AbortError')return;
+      el('shotHint').textContent='系统没有打开分享面板，请长按图片 →「存储到照片」。';
+    }
+  };
+  el('shotClose').onclick=closeShot;
   window.travelto={
     readBook:()=>read('book'),
     writeBook:json=>put('book',json),
@@ -127,13 +164,17 @@
       try {await navigator.share({text});}
       catch(e){if(e.name!=='AbortError')throw e;}
     },
+    // iOS 既不认 <a download>，也不能把图片直接写进「照片」：改成
+    // 弹层里点「存储到照片」走系统分享的「存储图像」，或长按图片保存。
     download:(bytes,name)=>{
-      const url=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
+      const blob=new Blob([bytes],{type:'image/png'});
+      if(apple){showShot(blob,name);return '';}
+      const url=URL.createObjectURL(blob);
       const link=document.createElement('a');
       link.href=url;link.download=name+'.png';
       document.body.append(link);link.click();link.remove();
       setTimeout(()=>URL.revokeObjectURL(url),4000);
-      return '下载';
+      return '浏览器下载目录';
     },
     tools:()=>{tell('');el('tools').showModal();checkCache();}
   };

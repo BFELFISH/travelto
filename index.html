@@ -19,6 +19,13 @@ body{background:#fff1f6;margin:0;font:16px -apple-system,system-ui,sans-serif;co
 #boot img{border-radius:24px}#boot b{font:italic bold 32px Georgia}small,p{font-size:14px;line-height:1.65;color:#795e70}
 dialog{border:0;border-radius:24px;padding:22px;color:#422941;width:min(340px,78vw);font:16px -apple-system,system-ui,sans-serif;max-height:80dvh;overflow:auto}
 dialog::backdrop{background:#3a173177}h2{font-size:20px;margin:0 0 10px}button,#download{box-sizing:border-box;display:block;border:0;border-radius:25px;padding:13px;font:inherit;width:100%;background:#943d65;color:white;margin:10px 0;text-align:center;text-decoration:none;cursor:pointer}#download[hidden]{display:none}button.secondary{background:#ffe2ed;color:#74314f}#state{font-weight:600;color:#943d65}#boot span{max-width:80vw;text-align:center}
+#shot{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:20px 20px calc(20px + env(safe-area-inset-bottom));background:#3a1731f2;color:#fff1f6;overflow:auto}
+#shot[hidden]{display:none}
+#shot img{display:block;max-width:100%;max-height:56dvh;margin:0 auto;border-radius:14px;box-shadow:0 14px 34px #240b1eaa;-webkit-touch-callout:default}
+#shot p{margin:0;color:#ffe2ed;text-align:center;font-size:14px;line-height:1.65;max-width:340px;margin-inline:auto}
+#shot button,#shot a{max-width:340px;margin:0 auto;width:100%}
+#shot a{box-sizing:border-box;display:block;border-radius:25px;padding:13px;background:#ffe2ed;color:#74314f;text-align:center;text-decoration:none;font-size:16px}
+#shot a[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -31,6 +38,13 @@ dialog::backdrop{background:#3a173177}h2{font-size:20px;margin:0 0 10px}button,#
 <button id="import" class="secondary">从文件恢复</button><input type="file" accept=".json,application/json" hidden id="file">
 <p id="notice" aria-live="polite"></p><button class="secondary" id="close">关闭</button>
 </dialog>
+<div id="shot" role="dialog" aria-modal="true" aria-label="保存手账图片" hidden>
+<img id="shotImg" alt="手账图片">
+<p id="shotHint">长按上面这张图，选择「存储到照片」就能存进相册。</p>
+<button id="shotSave">存储到照片</button>
+<a id="shotOpen" target="_blank" rel="noopener" hidden>在新页面打开</a>
+<button class="secondary" id="shotClose">关闭</button>
+</div>
 <script src="local.js"></script>
 <script src="flutter_bootstrap.js" async></script>
 </body></html>
